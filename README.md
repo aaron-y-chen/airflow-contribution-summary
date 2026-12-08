@@ -1,15 +1,18 @@
-# Aaron Chen · Apache Airflow Contributor
+# Aaron Chen · Apache Airflow Committer
 
-I'm a Python engineer contributing to [Apache Airflow](https://github.com/apache/airflow), the
+I'm a software engineer and committer on [Apache Airflow](https://github.com/apache/airflow), the
 open-source workflow orchestrator. My work covers the **scheduler**, the **Kubernetes / Helm**
 deployment stack, **AWS, Azure, and GCP integrations**, **Go, Java, and TypeScript task SDKs**, and
 **developer tooling** for Airflow's maintainers.
 
+I became an **Apache Airflow committer on December 1, 2026**
+([official announcement](https://airflow.apache.org/announcements/)).
+
 | Merged PRs | Open PRs | PRs Reviewed | Recognition | Active Since |
 |:---:|:---:|:---:|:---:|:---:|
-| **[111](https://github.com/apache/airflow/pulls?q=is%3Apr+is%3Amerged+author%3Aaaron-y-chen)** | **[4](https://github.com/apache/airflow/pulls?q=is%3Apr+state%3Aopen+author%3Aaaron-y-chen)** | **[109](https://github.com/apache/airflow/pulls?q=is%3Apr+reviewed-by%3Aaaron-y-chen+-author%3Aaaron-y-chen)** | PR of the Month | Jan 2025 |
+| **[122](https://github.com/apache/airflow/pulls?q=is%3Apr+is%3Amerged+author%3Aaaron-y-chen)** | **[3](https://github.com/apache/airflow/pulls?q=is%3Apr+state%3Aopen+author%3Aaaron-y-chen)** | **[133](https://github.com/apache/airflow/pulls?q=is%3Apr+reviewed-by%3Aaaron-y-chen+-author%3Aaaron-y-chen)** | PR of the Month | Jan 2025 |
 
-<sub>Stats as of November 10, 2026. Open count includes one draft. Review count excludes my own PRs.</sub>
+<sub>Stats as of December 7, 2026. Counts cover apache/airflow. Review count excludes my own PRs.</sub>
 
 ---
 
@@ -69,6 +72,7 @@ after every edit. This closes [#40005](https://github.com/apache/airflow/issues/
 | Area | PR | What it does |
 |---|---|---|
 | Scheduler | [#67873](https://github.com/apache/airflow/pull/67873) | Fixed the `none_failed_min_one_success` trigger rule, which reported dependencies as met when no upstream task had succeeded |
+| API server | [#76493](https://github.com/apache/airflow/pull/76493) | Moved backfill authorization lookups to async database sessions, so waiting for a pooled connection does not stall the API server event loop |
 | Celery / PostgreSQL | [#74841](https://github.com/apache/airflow/pull/74841) | Fixed prepared-statement errors when Celery's psycopg3 result backend uses PgBouncer transaction pooling, while preserving explicit connection settings |
 | Observability | [#52815](https://github.com/apache/airflow/pull/52815) | Added the `executor.running_dags` metric, closing an issue open since 2020 |
 | Data lineage | [#69234](https://github.com/apache/airflow/pull/69234) | Emitted one OpenLineage event per statement in a BigQuery script, so lineage shows which table feeds which instead of linking every input to every output |
@@ -77,9 +81,10 @@ after every edit. This closes [#40005](https://github.com/apache/airflow/issues/
 | Azure | [#71350](https://github.com/apache/airflow/pull/71350), [#62391](https://github.com/apache/airflow/pull/62391) | Added an Azure Analysis Services integration (hook, operator, sensor, and deferrable trigger, about 2.2k lines) and Azure VM start, stop, and restart operators |
 | GCP | [#66510](https://github.com/apache/airflow/pull/66510), [#67140](https://github.com/apache/airflow/pull/67140) | Added Cloud SQL IAM authentication (requested since 2023) and Cloud Run container logs in the Airflow task log (requested since 2024) |
 | TypeScript SDK | [#73357](https://github.com/apache/airflow/pull/73357) | Added Variable write and delete. Also fixed XCom writes to a stale run reporting success when they had failed |
-| Go SDK | [#74674](https://github.com/apache/airflow/pull/74674) | Exposed DAG run configuration and scheduling metadata to Go tasks, preserving integer precision and existing XCom types |
+| Go SDK | [#74674](https://github.com/apache/airflow/pull/74674), [#75700](https://github.com/apache/airflow/pull/75700) | Exposed DAG run configuration and scheduling metadata, then standardized number decoding across XCom, task state store, and DAG configuration, with documented changes to returned integer types |
 | Java SDK | [#75920](https://github.com/apache/airflow/pull/75920) | Fixed `getVariable` to return `null` for missing Variables as documented, so tasks can use defaults while other API errors still propagate |
 | CI / Release | [#63310](https://github.com/apache/airflow/pull/63310), [#63901](https://github.com/apache/airflow/pull/63901) | Added SBOM generation to canary builds, and printed a command for reproducing each failing CI step locally |
+| Release tooling | [#78090](https://github.com/apache/airflow/pull/78090) | Fixed constraints generation failing when `uv` replaces its lockfile; containers now use the lockfile from their CI image and leave the checkout's lockfile untouched |
 | Dev tooling | [#73998](https://github.com/apache/airflow/pull/73998) | Switched Kind test clusters to a single node; a local benchmark used 48% less disk and 22% less memory |
 
 ---
@@ -88,16 +93,17 @@ after every edit. This closes [#40005](https://github.com/apache/airflow/issues/
 
 | Area | PR | Status | What it does |
 |---|---|---|---|
-| Go SDK | [#75700](https://github.com/apache/airflow/pull/75700) | Open | Normalize numbers in XCom, task state store, and DAG configuration through the shared MessagePack decoder, with documented changes to returned integer types |
-| Java SDK | [#76269](https://github.com/apache/airflow/pull/76269) | Open | Share builders for MessagePack success replies across communication tests while preserving wire value types |
+| AWS | [#78252](https://github.com/apache/airflow/pull/78252) | Open | Fix `GlacierUploadArchiveOperator` failing with its default optional arguments by omitting unset values from the AWS request |
 | Common AI | [#76105](https://github.com/apache/airflow/pull/76105) | Open | Reject `LLMSQLQueryOperator` table names without a database connection during DAG parsing, avoiding missing schema context or a later `AttributeError` |
-| API server | [#76493](https://github.com/apache/airflow/pull/76493) | Draft | Move backfill authorization database lookups to async sessions so waiting for a pooled connection does not block the API server event loop |
+| AWS / Azure | [#77748](https://github.com/apache/airflow/pull/77748) | Open | Fix invalid S3 bucket and Azure container names in the Azure Blob-to-S3 system test, verified with LocalStack and Azurite |
 
 ---
 
 ## Beyond Code
 
-- **Code review:** Reviewed 109 pull requests from other contributors.
+- **Code review:** Reviewed 133 pull requests from other contributors.
+- **Code ownership:** Code owner for the Google and Apache Spark providers and the Traditional
+  Chinese (zh-TW) UI locale ([#77990](https://github.com/apache/airflow/pull/77990)).
 - **Release validation:** Tested Airflow and provider release candidates before release
   ([#51750](https://github.com/apache/airflow/issues/51750),
   [#52746](https://github.com/apache/airflow/issues/52746),
@@ -106,10 +112,14 @@ after every edit. This closes [#40005](https://github.com/apache/airflow/issues/
   ([#72462](https://github.com/apache/airflow/pull/72462),
   [#72918](https://github.com/apache/airflow/pull/72918),
   [#72324](https://github.com/apache/airflow/pull/72324)) and raised test coverage for core
-  serialization from 83% to 90%.
-- **CI reliability:** Fixed cron DST tests broken by a timezone database update
-  ([#76112](https://github.com/apache/airflow/pull/76112)) and updated the S3 remote log integration
-  test for streaming responses ([#76632](https://github.com/apache/airflow/pull/76632)).
+  serialization from 83% to 90%. Shared MessagePack success-reply builders across Java SDK
+  communication tests while preserving wire value types
+  ([#76269](https://github.com/apache/airflow/pull/76269)).
+- **CI reliability:** Fixed release-branch fork CI validation
+  ([#77571](https://github.com/apache/airflow/pull/77571)), MySQL lock polling in a scheduler
+  regression test ([#77503](https://github.com/apache/airflow/pull/77503)), and runner provisioning
+  for language SDK XCom object-storage tests
+  ([#76994](https://github.com/apache/airflow/pull/76994)).
 - **Localization:** Added Traditional Chinese (zh-TW) UI translations
   ([#72766](https://github.com/apache/airflow/pull/72766)) and filled the remaining 18 missing
   translations, bringing key coverage to 100% (1,314/1,314)
@@ -123,8 +133,8 @@ after every edit. This closes [#40005](https://github.com/apache/airflow/issues/
 - **I take on long-standing issues.** Several of my PRs close issues that had been open for two to
   five years.
 - **I make compatibility decisions explicit.** The YARN tracking mode is behind a flag, and the
-  BigQuery task-level lineage event is unchanged. The Go SDK follow-up on number normalization
-  documents its changes to returned integer types.
+  BigQuery task-level lineage event is unchanged. The Go SDK change documents how number
+  normalization affects returned integer types.
 
 ## Tech Stack
 
